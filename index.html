@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="毎日5分司法書士">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png?v=c625386c">
+<link rel="icon" href="icon-192.png?v=c625386c">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}*{touch-action:pan-x pan-y}</style>
+<script>
+['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+</script>
+<title>毎日5分司法書士</title>
+<style>
+:root{
+  --bg:#f2f2f7; --cell:#ffffff; --ink:#000000; --sub:#636366; --sep:rgba(60,60,67,.29);
+  --tint:#4338ca; --on-tint:#ffffff; --press:rgba(60,60,67,.12); --bar:#f9f9f9;
+  --fill:rgba(120,120,128,.16); --toast:#2c2c2e; --on-toast:#ffffff;
+  --yes:#0a6fe0; --no:#d92d20; --gold:#d97706; --ok:#15803d; --soft:#eceafd; --hero1:#4338ca; --hero2:#26215f;
+  --heat0:rgba(120,120,128,.14); --heat1:#c7c2f6; --heat2:#7c72e6; --heat3:#4338ca;
+  --card:#fff8e6; --card-ink:#7a4b00; --re:#9a4a00; --tk:#0f766e; --tk-bg:#e6f4f1;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){ --bg:#000000; --cell:#1c1c1e; --ink:#ffffff; --sub:#98989f; --sep:rgba(84,84,88,.65);
+    --tint:#a5b4fc; --on-tint:#16133d; --press:rgba(235,235,245,.16); --bar:#161616;
+    --fill:rgba(120,120,128,.3); --toast:#3a3a3c; --on-toast:#ffffff;
+    --yes:#409cff; --no:#ff5a4f; --gold:#fbbf24; --ok:#4ade80; --soft:#23204a; --hero1:#3b34a8; --hero2:#1b173f;
+    --heat0:rgba(120,120,128,.24); --heat1:#2e2a66; --heat2:#5b53c9; --heat3:#a5b4fc;
+    --card:#2b2414; --card-ink:#fcd34d; --re:#fbbf24; --tk:#5eead4; --tk-bg:#10302b; }
+}
+:root[data-theme="dark"]{ --bg:#000000; --cell:#1c1c1e; --ink:#ffffff; --sub:#98989f; --sep:rgba(84,84,88,.65);
+    --tint:#a5b4fc; --on-tint:#16133d; --press:rgba(235,235,245,.16); --bar:#161616;
+    --fill:rgba(120,120,128,.3); --toast:#3a3a3c; --on-toast:#ffffff;
+    --yes:#409cff; --no:#ff5a4f; --gold:#fbbf24; --ok:#4ade80; --soft:#23204a; --hero1:#3b34a8; --hero2:#1b173f;
+    --heat0:rgba(120,120,128,.24); --heat1:#2e2a66; --heat2:#5b53c9; --heat3:#a5b4fc;
+    --card:#2b2414; --card-ink:#fcd34d; --re:#fbbf24; --tk:#5eead4; --tk-bg:#10302b; }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif;
+  font-size:17px;line-height:1.4;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;touch-action:manipulation;border:0;background:none;margin:0;padding:0;text-align:inherit;cursor:pointer}
+input,select{font-size:16px}
+
+.top{padding:0 20px 8px;background:var(--bg)}
+.top h1{margin:0;font-size:32px;font-weight:700;line-height:1.2;letter-spacing:.01em}
+.top p{margin:2px 0 0;font-size:15px;color:var(--sub);min-height:1.2em}
+main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 16px 28px}
+
+.tabs{display:flex;background:var(--bar);border-top:.5px solid var(--sep)}
+.tabs button{flex:1;color:var(--sub);font-size:11px;font-weight:500;padding:7px 0 4px;min-height:50px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;transition:color .15s}
+.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.on{color:var(--tint)}
+.tabs button:active{opacity:.6}
+
+.hd{margin:22px 16px 7px;font-size:13px;color:var(--sub)}
+.hd:first-child{margin-top:6px}
+.ft{margin:7px 16px 0;font-size:13px;color:var(--sub);line-height:1.5}
+.group{background:var(--cell);border-radius:12px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 16px;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.row.tap:active{background:var(--press)}
+.row .grow{flex:1;min-width:0}
+.row .val{color:var(--sub);font-size:15px}
+.row .chev{color:var(--sub);opacity:.5;font-size:18px}
+.row.tint{color:var(--tint)}
+.row.danger{color:var(--no)}
+.row select{border:0;background:var(--fill);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:16px;-webkit-appearance:none;appearance:none}
+.check{color:var(--tint);font-weight:700;visibility:hidden}
+.row.sel .check{visibility:visible}
+
+.btn{display:block;width:100%;min-height:52px;border-radius:14px;background:var(--tint);color:var(--on-tint);
+  font-size:17px;font-weight:700;text-align:center;transition:transform .12s ease-out,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--fill);color:var(--tint)}
+.btn+.btn{margin-top:10px}
+
+/* 今日 */
+.hero{border-radius:20px;padding:20px 20px 18px;color:#fff;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.16),transparent 60%),linear-gradient(150deg,var(--hero1),var(--hero2));
+  position:relative;overflow:hidden}
+.hero .lbl{font-size:13px;font-weight:600;letter-spacing:.04em}
+.hero .big{font-size:44px;font-weight:800;line-height:1.1;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.hero .big small{font-size:18px;font-weight:700;margin-left:4px}
+.hero .mix{font-size:14px;line-height:1.5}
+.hero .btn{margin-top:16px;background:#fff;color:#2d2785}
+.hero .btn.ghost{background:rgba(255,255,255,.18);color:#fff}
+.hero .ring{position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;border:16px solid rgba(255,255,255,.08)}
+.hero .done{font-size:22px;font-weight:800;margin:6px 0 4px}
+.menu{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.menu span{font-size:12px;font-weight:700;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 10px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{background:var(--cell);border-radius:14px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:12px;color:var(--sub)}
+.stat.fire b{color:var(--gold)}
+.week{display:flex;justify-content:space-between;background:var(--cell);border-radius:14px;padding:12px 14px;margin-top:10px}
+.week div{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--sub);flex:1}
+.week i{width:26px;height:26px;border-radius:50%;background:var(--heat0);display:grid;place-items:center;font-style:normal;color:transparent;font-size:13px;font-weight:800}
+.week i.on{background:var(--tint);color:var(--on-tint)}
+.week .today{color:var(--tint);font-weight:700}
+.where{display:flex;align-items:center;gap:12px;background:var(--cell);border-radius:14px;padding:12px 14px;margin-top:10px;width:100%}
+.where:active{background:var(--press)}
+.where .ic{width:36px;height:36px;border-radius:10px;background:var(--soft);color:var(--tint);display:grid;place-items:center;flex:none}
+.where .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.where small{display:block;font-size:12px;color:var(--sub)}
+.where b{display:block;font-size:15px;font-weight:600;line-height:1.35}
+
+/* 本 */
+.bar{height:6px;border-radius:3px;background:var(--fill);overflow:hidden;display:flex;margin-top:6px}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--tint)}
+.bar .y{background:var(--gold)}
+.bar .r{background:var(--no)}
+.chname{font-weight:600}
+.chsub{font-size:13px;color:var(--sub);margin-top:2px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--fill)}
+.dot.s1{background:var(--no)} .dot.s2{background:var(--gold)} .dot.s3{background:var(--tint)}
+.qline{flex:1;min-width:0;font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 16px 0;font-size:12px;color:var(--sub)}
+.legend span{display:flex;align-items:center;gap:5px}
+.back{display:flex;align-items:center;gap:4px;color:var(--tint);min-height:44px;font-size:17px;margin:-6px 0 2px -4px}
+.rd{width:24px;height:24px;border-radius:50%;flex:none;border:2px solid var(--sep);display:grid;place-items:center;font-size:13px;font-weight:800;color:transparent}
+.rd.on{background:var(--tint);border-color:var(--tint);color:var(--on-tint)}
+.rd.cur{box-shadow:0 0 0 3px var(--soft)}
+.num{font-variant-numeric:tabular-nums;color:var(--sub);font-size:13px;min-width:24px}
+.soon{font-size:12px;color:var(--sub)}
+.bookbox{background:var(--cell);border-radius:14px;padding:14px 16px}
+.bookbox small{font-size:12px;color:var(--sub)}
+.bookbox b{display:block;font-size:16px;margin-top:2px;line-height:1.4}
+
+/* 成績 */
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;background:var(--cell);border-radius:14px;padding:14px}
+.heat i{aspect-ratio:1;border-radius:5px;background:var(--heat0)}
+.heat i.h1{background:var(--heat1)} .heat i.h2{background:var(--heat2)} .heat i.h3{background:var(--heat3)}
+.heat i.fut{background:transparent}
+.heat i.td{outline:2px solid var(--gold);outline-offset:-2px}
+.pct{font-weight:700;font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+
+/* 問題の画面 */
+#quiz{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;z-index:20;
+  transform:translateY(0);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+#quiz.off{transform:translateY(100%)}
+#quiz{padding-top:env(safe-area-inset-top,0px)}
+#qFoot{padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg)}
+#sheet .sbody{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+.qtop{display:flex;align-items:center;gap:10px;padding:0 12px 10px}
+.qtop .x{min-width:44px;min-height:44px;display:grid;place-items:center;color:var(--sub);font-size:24px}
+.prog{flex:1;height:8px;border-radius:4px;background:var(--fill);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--tint);border-radius:4px;transition:width .3s ease-out}
+.qnum{font-size:14px;color:var(--sub);min-width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.qbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px 16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-block;font-size:12px;font-weight:700;color:var(--tint);background:var(--soft);border-radius:999px;padding:4px 10px}
+.chip.re{color:var(--re);background:var(--fill)}
+.chip.tk{color:var(--tk);background:var(--tk-bg)}
+.chip.cd{color:var(--card-ink);background:var(--card)}
+.secname{font-size:13px;color:var(--sub);margin:8px 2px 0}
+.qcard{background:var(--cell);border-radius:18px;padding:20px 18px;margin-top:10px}
+.qtext{font-size:19px;line-height:1.75;font-weight:500;-webkit-user-select:text;user-select:text}
+.answer{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px 16px}
+.ox{min-height:96px;border-radius:20px;background:var(--cell);display:grid;place-items:center;
+  border:2px solid transparent;transition:transform .12s ease-out,background .15s}
+.ox:active{transform:scale(.96)}
+.ox svg{width:52px;height:52px;fill:none;stroke-width:7;stroke-linecap:round}
+.ox.o svg{stroke:var(--yes)} .ox.x svg{stroke:var(--no)}
+.fb{margin-top:12px;animation:rise .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.verdict{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800}
+.verdict.ok{color:var(--ok)} .verdict.ng{color:var(--no)}
+.verdict svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.verdict small{font-size:15px;font-weight:600;color:var(--sub);margin-left:auto}
+.ans-mark{display:inline-flex;vertical-align:-3px;width:20px;height:20px}
+.ans-mark svg{width:20px;height:20px;fill:none;stroke-width:3.4;stroke-linecap:round}
+.ex{background:var(--cell);border-radius:16px;padding:14px 16px;margin-top:10px;font-size:16px;line-height:1.7;-webkit-user-select:text;user-select:text}
+.ex h3{margin:0 0 4px;font-size:13px;color:var(--sub);font-weight:700;letter-spacing:.04em}
+.ex.eg{background:var(--soft)}
+.ex.eg h3{color:var(--tint)}
+.law{font-size:13px;color:var(--sub);margin:10px 4px 0}
+.next{padding:12px 16px 16px}
+.result{text-align:center;padding:30px 10px 10px}
+.result .score{font-size:64px;font-weight:800;color:var(--tint);line-height:1;font-variant-numeric:tabular-nums}
+.result .score small{font-size:24px;color:var(--sub)}
+.result p{color:var(--sub);margin:12px 0 0;line-height:1.6}
+
+/* 要点カード */
+.pcard{background:var(--card);border-radius:18px;padding:20px 18px;margin-top:10px}
+.pcard h2{margin:0 0 12px;font-size:21px;line-height:1.45;color:var(--ink)}
+.pcard ol{margin:0;padding:0;list-style:none;counter-reset:p}
+.pcard li{counter-increment:p;position:relative;padding-left:34px;font-size:17px;line-height:1.75;-webkit-user-select:text;user-select:text}
+.pcard li+li{margin-top:12px}
+.pcard li::before{content:counter(p);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;
+  background:var(--card-ink);color:var(--card);font-size:13px;font-weight:800;display:grid;place-items:center}
+
+/* 図つき問題 */
+.zu{background:var(--cell);border-radius:18px;padding:10px 8px 4px;margin-top:10px}
+.zu svg{display:block;width:100%;height:auto}
+.zu .nd circle{fill:var(--soft);stroke:var(--tint);stroke-width:2}
+.zu .nd .k{font-size:20px;font-weight:800;fill:var(--tint);text-anchor:middle;dominant-baseline:central}
+.zu .nd .s{font-size:12.5px;fill:var(--sub);text-anchor:middle}
+.zu .eg line{stroke:var(--sub);stroke-width:2}
+.zu .eg.d line{stroke-dasharray:5 4}
+.zu .eg.good line{stroke:var(--ok)} .zu .eg.bad line{stroke:var(--no)}
+.zu .eg rect{fill:var(--cell)}
+.zu .eg text{font-size:13px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.zu .eg.good text{fill:var(--ok)} .zu .eg.bad text{fill:var(--no)}
+.story{font-size:17px;line-height:1.75;margin-top:12px;-webkit-user-select:text;user-select:text}
+.zq{font-size:18px;font-weight:700;line-height:1.6;margin-top:12px}
+.choices{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.cho{display:flex;align-items:center;gap:12px;min-height:56px;border-radius:14px;background:var(--cell);padding:12px 14px;
+  font-size:16px;line-height:1.5;border:2px solid transparent;transition:transform .12s ease-out}
+.cho:active{transform:scale(.98)}
+.cho .lt{width:28px;height:28px;border-radius:50%;background:var(--fill);display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.cho.right{border-color:var(--ok)} .cho.right .lt{background:var(--ok);color:#fff}
+.cho.wrong{border-color:var(--no)} .cho.wrong .lt{background:var(--no);color:#fff}
+.cho[disabled]{cursor:default}
+.cho[disabled]:active{transform:none}
+
+/* シート */
+#sheetWrap{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end;
+  background:rgba(0,0,0,.35);transition:opacity .25s}
+#sheetWrap.off{opacity:0;pointer-events:none}
+#sheet{background:var(--bg);border-radius:16px 16px 0 0;max-height:88%;display:flex;flex-direction:column;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#sheetWrap.off #sheet{transform:translateY(100%)}
+.shead{display:flex;justify-content:flex-end;padding:8px 8px 0}
+.shead button{min-height:44px;padding:0 12px;color:var(--tint);font-weight:600}
+.sbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px 24px}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) #sheet{background:#1c1c1e}
+  :root:not([data-theme="light"]) #sheet .ex:not(.eg),:root:not([data-theme="light"]) #sheet .qcard,:root:not([data-theme="light"]) #sheet .zu,:root:not([data-theme="light"]) #sheet .group{background:#2c2c2e} }
+:root[data-theme="dark"] #sheet{background:#1c1c1e}
+:root[data-theme="dark"] #sheet .ex:not(.eg),:root[data-theme="dark"] #sheet .qcard,:root[data-theme="dark"] #sheet .zu,:root[data-theme="dark"] #sheet .group{background:#2c2c2e}
+
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--toast);color:var(--on-toast);
+  padding:11px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:88%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.notice{background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14px;line-height:1.55;display:flex;gap:10px;align-items:center}
+.notice button{color:var(--tint);font-weight:700;white-space:nowrap;min-height:44px;min-width:44px;padding:0 4px}
+.notice.col{flex-direction:column;align-items:stretch;gap:6px}
+.notice.col b{font-size:15px}
+.notice ol{margin:2px 0 0;padding-left:1.3em}
+.notice .acts{display:flex;justify-content:flex-end;gap:18px}
+.notice .acts .sub{color:var(--sub);font-weight:500}
+.switch{-webkit-appearance:none;appearance:none;flex:none;width:51px;height:31px;border-radius:16px;background:var(--fill);position:relative;margin:0;transition:background .2s;cursor:pointer}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.switch:checked{background:#34c759}
+.switch:checked::after{transform:translateX(20px)}
+.switch:disabled{opacity:.5}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+html{position:fixed;top:0;right:0;bottom:0;left:0;height:auto;padding:0;overflow:hidden}
+body{position:absolute;top:0;right:0;bottom:0;left:0;height:auto;padding-top:env(safe-area-inset-top,0px);overflow:hidden}
+.tabs{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (display-mode: standalone) {
+  html{position:static;height:100lvh;overflow:visible}
+  body{position:static;height:100lvh;overflow:visible}
+  #quiz,#sheetWrap{bottom:auto;height:100lvh}
+  .top{padding-top:34px}
+}
+</style>
+
+</head>
+<body>
+
+
+<header class="top"><h1 id="ttl">今日</h1><p id="sub"></p></header>
+<main id="main"></main>
+<nav class="tabs" id="tabs">
+  <button data-t="today" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>今日</button>
+  <button data-t="book"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>本と問題</button>
+  <button data-t="stats"><svg viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>成績</button>
+  <button data-t="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>設定</button>
+</nav>
+
+<section id="quiz" class="off" hidden>
+  <div class="top qtop"><button class="x" id="qClose" aria-label="閉じる">✕</button><div class="prog"><i id="qBar"></i></div><div class="qnum" id="qNum"></div></div>
+  <div class="qbody" id="qBody"></div>
+  <div id="qFoot"></div>
+</section>
+
+<div id="sheetWrap" class="off" hidden><div id="sheet"><div class="shead"><button id="sClose">閉じる</button></div><div class="sbody" id="sBody"></div></div></div>
+<div id="toast"></div>
+<input type="file" id="fileIn" accept="application/json,.json" hidden>
+
+<script>
+const DATA = {"cards": [{"id": "c111", "sec": "1-1-1", "tk": true, "title": "民法は「どちらを守るか」の天びん", "pts": ["民法のもめごとの多くは、本当の持ち主（真の権利者）と、事情を知らずに取引した人（第三者）の、どちらを守るかという問題になる。", "持ち主を守りすぎると、安心して物を買えなくなる。買った人を守りすぎると、持ち主が知らないうちに財産を失う。", "そこで民法は、両方の事情を比べて決める。これを利益衡量（りえきこうりょう）という。", "比べるときの物差しは2つ。持ち主にどれだけ落ち度があるか（帰責性）と、第三者が事情を知っていたか（善意・悪意）。"]}, {"id": "c112", "sec": "1-1-2", "tk": true, "title": "法律は「要件」と「効果」でできている", "pts": ["条文の多くは「こういう事実があれば（要件）、こういう結果になる（効果）」という形をしている。", "問題を解くときは、まず誰が誰に何を言いたいのかを決め、次にそれを支える条文の要件がそろっているかを確かめる。", "民法1条には大きな決まりが3つある。私権は公共の福祉に合うこと、信義誠実の原則（信義則）、権利の濫用の禁止。", "「善意」は事情を知らないこと、「悪意」は知っていること。人柄の良し悪しの意味ではない。"]}, {"id": "c113", "sec": "1-1-3", "tk": true, "title": "落ち度（帰責性）がある人は負ける", "pts": ["うその売買（虚偽表示）は無効。ただし、うそを作った本人は、事情を知らない第三者に無効を主張できない（94条2項）。", "だまされた人（詐欺）は取り消せるが、善意で過失もない第三者には取消しを主張できない（96条3項）。", "おどされた人（強迫）は落ち度がないので、取消し前に現れた第三者が善意無過失でも、取消しを主張できる。", "落ち度が大きいほど第三者に負けやすい。取消し前の第三者で比べると、虚偽表示は善意だけで第三者が勝ち、詐欺は善意無過失まで必要、強迫は第三者が勝てない。"]}, {"id": "c114", "sec": "1-1-4", "tk": false, "title": "占有とは「自分のために持っている」こと", "pts": ["占有権は、自分のためにする意思で物を持つ（所持する）ことで手に入る（180条）。持ち主かどうかは関係ない。", "人を通じて占有することもできる（代理占有、181条）。部屋を貸している大家は、借りている人を通じてその部屋を占有している。", "占有している人は、所有の意思をもって、善意で、平穏に、公然と占有していると推定される（186条1項）。過失がないことはこの条文では推定されない。", "占有している人が物について使っている権利は、適法なものと推定される（188条）。"]}, {"id": "c115", "sec": "1-1-5", "tk": true, "title": "相続人は亡くなった人の「立場」を丸ごと受け継ぐ", "pts": ["相続人は、相続が始まった時から、亡くなった人の権利と義務を一切受け継ぐ（896条）。財産だけでなく借金も入る。", "このように権利と義務をまとめて受け継ぐことを包括承継という。", "その人だけのものとされる権利・義務（一身専属のもの）は受け継がない（896条ただし書）。", "相続人は亡くなった人と同じ立場に立つので、亡くなった人から物を買った人にとって、相続人は「第三者」ではなく売主本人と同じ扱いになる。"]}, {"id": "c121", "sec": "1-2-1", "tk": true, "title": "物権と債権のちがい", "pts": ["民法の財産の世界は、物権（物に対する権利）と債権（人に対する権利）の2つに分かれる。", "物権は物を直接支配する権利で、誰に対しても主張できる。所有権・抵当権などがある。", "債権は、特定の人（債務者）に「代金を払え」「家を引き渡せ」などと求める権利。原則として契約の相手にしか言えない。", "物権の種類は法律で決まっていて、契約で新しく作ることはできない（物権法定主義、175条）。"]}, {"id": "c122", "sec": "1-2-2", "tk": true, "title": "動産は「引渡し」で勝負が決まる", "pts": ["動産（不動産以外の物）の譲渡は、引渡しを受けないと第三者に主張できない（178条）。二重に売られたら、先に引渡しを受けた人が勝つ。", "引渡しは手渡しに限らない。売主が「これからは買主のために預かる」と意思を表して持ち続ける「占有改定」（183条）も、178条の引渡しになる（判例）。", "持ち主でない人から買っても、取引で、平穏・公然・善意・無過失で占有を始めれば、その動産の権利を取得できる（即時取得、192条）。", "ただし、占有改定では即時取得できない（判例）。盗品や落とし物は、盗まれた人や落とした人が2年間取り戻せる（193条）。"]}, {"id": "c123", "sec": "1-2-3", "tk": true, "title": "不動産は「登記」で勝負が決まる", "pts": ["所有権は、売買の契約（意思表示）だけで移る（176条）。登記は、それを第三者に主張するための条件（177条）。", "同じ土地が二重に売られたら、先に契約した人ではなく、先に登記した人が勝つ。", "売主と買主の間（当事者どうし）では、登記がなくても所有権を主張できる。", "177条の「第三者」は、登記がないことを主張する正当な利益がある人に限られる。勝手に住みついている人（不法占拠者）は入らない（判例）。"]}, {"id": "c124", "sec": "1-2-4", "tk": true, "title": "知っていただけなら勝てる、悪質なら負ける", "pts": ["先に買った人がいると知っていただけの人（単純悪意者）も、177条の第三者に入る。先に登記すれば勝つ（判例）。", "先の買主を困らせる目的など、信義に反するほど悪質な人（背信的悪意者）は第三者に入らない。登記をしても負ける（判例）。", "背信的悪意者から買った人（転得者）は、その人自身が背信的悪意者でなければ、先の買主に勝てる（判例）。", "自由競争は認めるが、度を越えた悪質さは認めない。これが二重譲渡の線引き。"]}], "ox": [{"id": "o101", "sec": "1-1-1", "tk": true, "q": "民法では、本当の持ち主と、事情を知らずに取引した第三者のどちらを守るかを、両者の事情を比べて決める場面が多い。", "a": true, "why": "持ち主だけ、買った人だけを常に守る決まりにはなっていません。持ち主の落ち度や、第三者が事情を知っていたかを比べて決めます。これを利益衡量といいます。", "eg": "勝手に売られた土地を、事情を知らずに買った人がいる。持ち主が自分でうその登記を作っていたなら買った人を守り、持ち主に落ち度がなければ持ち主を守る、という具合です。", "law": "民法94条2項・96条3項など"}, {"id": "o102", "sec": "1-1-2", "tk": true, "q": "民法でいう「善意」とは、相手に親切にしようという気持ちのことである。", "a": false, "why": "法律の「善意」は、ある事情を知らないことです。知っていることを「悪意」といいます。気持ちの良し悪しとは関係ありません。", "eg": "「売買がうそだと知らずに買った人」は善意の第三者です。いい人かどうかは問いません。", "law": "民法の用語（94条2項など）"}, {"id": "o103", "sec": "1-1-2", "tk": true, "q": "権利を持っていれば、その使い方がどれほど行き過ぎていても、権利の濫用として許されないことはない。", "a": false, "why": "民法1条3項は「権利の濫用は、これを許さない」と定めています。権利があっても、使い方が行き過ぎれば認められません。", "eg": "自分の土地でも、隣の家を困らせるためだけに、日当たりをさえぎる意味のない高い塀を建てる、といった使い方は認められないことがあります。", "law": "民法1条3項"}, {"id": "o104", "sec": "1-1-2", "tk": true, "q": "権利を使うときも義務を果たすときも、信義に従い誠実に行わなければならない。", "a": true, "why": "民法1条2項の信義誠実の原則（信義則）です。契約の相手を裏切るような行動は、この原則から許されないことがあります。", "eg": "契約の細かい決まりにないことでも、相手の信頼を裏切るような振る舞いは信義則で制限されます。", "law": "民法1条2項"}, {"id": "o105", "sec": "1-1-3", "tk": true, "q": "AとBが相談して、AからBへ土地を売ったことにするうその契約をした。この契約は無効である。", "a": true, "why": "相手と通じてしたうその意思表示（虚偽表示）は無効です。2人とも本気で売り買いするつもりがないからです。", "eg": "借金の取り立てから逃れるため、友人の名義に土地を移しておく、というのが典型です。", "law": "民法94条1項"}, {"id": "o106", "sec": "1-1-3", "tk": true, "q": "AとBのうその売買で土地の名義がBになり、BがCに売った。CがAB間の売買はうそだと知らなかったとしても、Cに過失があれば、AはCに無効を主張できる。", "a": false, "why": "94条2項の第三者は、善意（うそだと知らない）であれば足り、過失がないことまでは求められません（判例）。うそを作ったAの落ち度が大きいからです。", "eg": "Cが少し調べればうそだと気づけたとしても、知らなかったのならCが勝ちます。", "law": "民法94条2項・判例"}, {"id": "o107", "sec": "1-1-3", "tk": true, "q": "AがBにだまされて土地をBに売り、Bはその土地をCに売った。その後、AがBとの売買を取り消した。Cがだましたことを知らず、知らないことに過失もなければ、AはCに取消しを主張できない。", "a": true, "why": "詐欺による取消しは、善意でかつ過失がない第三者に対抗できません。だまされたAにも、少しは落ち度があると考えるからです。", "eg": "だまされた人は気の毒ですが、何も知らずに買ったCをもっと守る、という天びんです。なお、取消しの後に現れた第三者との関係は、登記の先後で決まります（第2部第5章で学びます）。", "law": "民法96条3項"}, {"id": "o108", "sec": "1-1-3", "tk": true, "q": "AがBにおどされて土地をBに売り、Bはその土地をCに売った。その後、AがBとの売買を取り消した。Cがおどしの事実を知らず過失もなければ、AはCに取消しを主張できない。", "a": false, "why": "強迫による取消しは、善意無過失の第三者にも主張できます。96条3項で第三者が守られるのは詐欺の場合だけです。おどされた人には落ち度がないからです。", "eg": "「詐欺は第三者に負ける、強迫は負けない」とセットで覚えます。", "law": "民法96条1項・3項"}, {"id": "o109", "sec": "1-1-3", "tk": true, "q": "本気ではないのに冗談で「この時計をあげる」と言った場合でも、相手が冗談だと知らず、知ることもできなかったときは、その意思表示は有効である。", "a": true, "why": "本心と違うとわかっていてした意思表示（心裡留保）も、原則として有効です。相手が本心でないと知っていたか、知ることができたときだけ無効になります。", "eg": "冗談を言った人より、それを信じた相手を守ります。", "law": "民法93条1項"}, {"id": "o110", "sec": "1-1-3", "tk": true, "q": "AがCにだまされてBに土地を売った（Bはだましていない）。Bがだましの事実を知らず、知ることもできなかったときは、AはBとの売買を取り消せない。", "a": true, "why": "契約の相手以外の人（第三者）がだましたときは、相手方がその事実を知っていたか、知ることができたときに限って取り消せます。", "eg": "何も知らないBから見れば、普通の取引です。だから相手方Bが知らないなら取り消せません。", "law": "民法96条2項"}, {"id": "o111", "sec": "1-1-4", "tk": false, "q": "アパートの部屋を人に貸している大家は、借りた人が住んでいる間、その部屋を占有していないことになる。", "a": false, "why": "占有は人を通じてもできます（代理占有）。借りた人が部屋を直接持ち、大家は借りた人を通じて占有しています。", "eg": "借りた人は「直接の占有」、大家は「間接の占有」。2人とも占有者です。", "law": "民法181条"}, {"id": "o112", "sec": "1-1-4", "tk": false, "q": "占有している人は、所有の意思をもって、善意で、平穏に、かつ公然と占有しているものと推定される。", "a": true, "why": "民法186条1項の推定です。占有者がこれらを自分で証明しなくてよく、争う側が反対の事実を証明する必要があります。", "eg": "土地を長く使っている人は、まず「自分の物として、静かに、隠さず使っている」と扱われます。", "law": "民法186条1項"}, {"id": "o113", "sec": "1-1-4", "tk": false, "q": "民法186条1項によって、占有している人は「過失がないこと」まで推定される。", "a": false, "why": "186条1項が推定するのは、所有の意思・善意・平穏・公然の4つです。無過失は入っていません。", "eg": "「善意・平穏・公然」はある、「無過失」はない。4つの言葉を数えて覚えます。", "law": "民法186条1項"}, {"id": "o114", "sec": "1-1-4", "tk": false, "q": "占有権を手に入れるには、その物の持ち主（所有者）であることが必要である。", "a": false, "why": "占有権は、自分のためにする意思で物を持つことで手に入ります。持ち主かどうかは関係ありません。借りた人や、泥棒でも占有者になります。", "eg": "レンタルした自転車に乗っている人は、持ち主ではありませんが占有者です。", "law": "民法180条"}, {"id": "o115", "sec": "1-1-5", "tk": true, "q": "相続人は、亡くなった人のプラスの財産だけを受け継ぎ、借金は受け継がない。", "a": false, "why": "相続人は、亡くなった人の財産に属した一切の権利義務を受け継ぎます。借金（債務）も入ります。", "eg": "親に借金があれば、相続した子が返す立場になります（相続放棄などの手続きをしない限り）。", "law": "民法896条"}, {"id": "o116", "sec": "1-1-5", "tk": true, "q": "亡くなった人だけのものとされる権利や義務（一身に専属するもの）は、相続人に受け継がれない。", "a": true, "why": "896条ただし書で、被相続人の一身に専属したものは受け継がないと定めています。", "eg": "その人の才能や信頼があってこその役目などは、相続人が代わりに引き受けることはできません。", "law": "民法896条ただし書"}, {"id": "o117", "sec": "1-1-5", "tk": true, "q": "AがBに土地を売ったが、登記を移す前にAが死亡し、CがAを1人で相続した。Bは登記がなくても、Cに土地の所有権を主張できる。", "a": true, "why": "相続人Cは、売主Aの立場をそのまま受け継ぎます。CはBから見て「第三者」ではなく、売主本人と同じです。当事者どうしでは、登記がなくても所有権を主張できます。", "eg": "Cは「売主の代わりに、登記をBに移す義務」も一緒に受け継いでいます。", "law": "民法896条・177条"}, {"id": "o201", "sec": "1-2-1", "tk": true, "q": "当事者が契約で合意すれば、民法などの法律に定めのない新しい種類の物権を自由に作ることができる。", "a": false, "why": "物権は、民法その他の法律に定めるもののほかは作れません（物権法定主義）。物権は誰に対しても主張できる強い権利なので、勝手に作られると取引の相手が困るからです。", "eg": "「この土地を優先して使える特別な権利」を2人で作っても、物権にはなりません。", "law": "民法175条"}, {"id": "o202", "sec": "1-2-1", "tk": true, "q": "債権は、特定の人に対して一定の行為（代金の支払いなど）を求める権利である。", "a": true, "why": "債権は人に対する権利です。物を直接支配する物権と違い、原則として相手（債務者）にしか主張できません。", "eg": "家を買った人は、売主に「家を引き渡せ」と言える債権を持ちます。", "law": "民法の基本（物権と債権）"}, {"id": "o204", "sec": "1-2-2", "tk": true, "q": "Aが自分のカメラをBに売ったが、まだ引き渡していないうちに、同じカメラをCにも売って引き渡した。Cはカメラの所有権をBに主張できる。", "a": true, "why": "動産の譲渡は、引渡しがなければ第三者に主張できません。先に引渡しを受けたCが勝ちます。", "eg": "不動産は「登記」、動産は「引渡し」。先に手に入れた方が勝つ、という同じ形です。", "law": "民法178条"}, {"id": "o205", "sec": "1-2-2", "tk": true, "q": "動産を売った人が、売ったあとも買主のためにその物を預かり続ける「占有改定」は、178条の引渡しにはあたらない。", "a": false, "why": "判例は、占有改定も178条の引渡しにあたるとしています。物が手元から動かなくても、買主は第三者に所有権を主張できます。", "eg": "店が「これからはお客様の物として預かります」と約束して家具を置いておく場合も、引渡しはあったことになります。", "law": "民法178条・183条・判例"}, {"id": "o206", "sec": "1-2-2", "tk": true, "q": "持ち主でないBから、BのものだとCが信じて時計を買い、手渡しで受け取った。Cが平穏・公然に占有を始め、善意で過失もなければ、Cは時計の所有権を取得できる。", "a": true, "why": "即時取得です。取引で、平穏・公然に動産の占有を始めた人が、善意無過失なら、その動産の権利をすぐに取得します。", "eg": "Bが友人Aから借りていた時計を勝手に売った場合でも、何も知らずに買ったCは持ち主になれます。", "law": "民法192条"}, {"id": "o207", "sec": "1-2-2", "tk": true, "q": "即時取得は、売主がそのまま物を預かる「占有改定」で占有を始めた場合でも成立する。", "a": false, "why": "判例は、占有改定では即時取得は成立しないとしています。外から見て、物の持ち方が何も変わっていないからです。", "eg": "178条の引渡しにはあたるのに、即時取得には使えない。ここがひっかけの定番です。", "law": "民法192条・183条・判例"}, {"id": "o208", "sec": "1-2-2", "tk": true, "q": "盗まれた自転車を、知人から善意・無過失で買った人がいても、盗まれた人は、盗まれた時から2年間はその自転車を取り戻すよう求めることができる。", "a": true, "why": "盗品や遺失物は、即時取得の要件をみたしても、被害者や落とし主が盗難・遺失の時から2年間は回復を請求できます。", "eg": "ただし、自転車店のように同じ種類の物を売る商人から善意で買っていた場合は、買主が払った代金を弁償しないと取り戻せません（194条）。", "law": "民法193条・194条"}, {"id": "o209", "sec": "1-2-2", "tk": true, "q": "親が持っていた絵画を相続した子は、その絵画が実は他人の物だった場合でも、善意・無過失であれば即時取得によって所有権を取得できる。", "a": false, "why": "即時取得は「取引行為によって」占有を始めた場合に限られます。相続は取引ではないので、即時取得は成立しません。", "eg": "売買・交換・贈与などの取引で手に入れたときだけ使える仕組みです。", "law": "民法192条"}, {"id": "o210", "sec": "1-2-2", "tk": true, "q": "土地は、登記を信じて善意・無過失で買った人であれば、即時取得によって所有権を取得できる。", "a": false, "why": "即時取得は動産だけの制度です。土地や建物（不動産）には使えません。", "eg": "不動産では、うその登記を信じた人を守るのは、94条2項を類推して使う判例などの別の仕組みになります。", "law": "民法192条"}, {"id": "o203", "sec": "1-2-3", "tk": true, "q": "土地の売買では、売主と買主が売買の契約をしただけでは所有権は移らず、登記をした時に初めて所有権が移る。", "a": false, "why": "所有権などの物権は、当事者の意思表示だけで移ります（176条）。登記は、移ったことを第三者に主張するための条件です（177条）。", "eg": "契約した時点で土地はもう買主のもの。ただ、登記がないとほかの買主などに「自分の物だ」と言えません。", "law": "民法176条・177条"}, {"id": "o211", "sec": "1-2-3", "tk": true, "q": "AがBに土地を売り、その後同じ土地をCにも売った。Cが先に登記をしたときは、先に契約したBではなく、Cが所有権を主張できる。", "a": true, "why": "不動産の物権の取得は、登記がなければ第三者に主張できません。二重譲渡では、契約の早さではなく登記の早さで決まります。", "eg": "「早い者勝ち」の基準は、契約の日ではなく登記の日です。", "law": "民法177条"}, {"id": "o212", "sec": "1-2-3", "tk": true, "q": "Aから土地を買ったBは、まだ登記をしていなくても、売主Aに対しては所有権を主張できる。", "a": true, "why": "177条で登記が必要なのは「第三者」に主張するときです。売主と買主は当事者なので、登記がなくても主張できます。", "eg": "Aが「登記がないからまだ自分の土地だ」と言っても通りません。", "law": "民法177条"}, {"id": "o213", "sec": "1-2-3", "tk": true, "q": "Aから土地を買ったBは、登記をしていなければ、その土地に勝手に住みついている人に出ていくよう求めることができない。", "a": false, "why": "177条の第三者は、登記がないことを主張する正当な利益がある人に限られます。不法占拠者はこれにあたらないので、Bは登記がなくても明け渡しを求められます（判例）。", "eg": "何の権利もない人に「登記を見せろ」と言われる筋合いはない、ということです。", "law": "民法177条・判例"}, {"id": "o214", "sec": "1-2-4", "tk": true, "q": "Aから土地を買ったBがまだ登記をしていないと知りながら、Cが同じ土地をAから買い、先に登記をした。Cが知っていただけであれば、CはBに所有権を主張できる。", "a": true, "why": "事情を知っていただけの人（単純悪意者）も177条の第三者に入ります。自由な競争の範囲として、先に登記したCが勝ちます（判例）。", "eg": "「より高く買う人に売る」のは、経済の世界ではよくあることとして認められます。", "law": "民法177条・判例"}, {"id": "o215", "sec": "1-2-4", "tk": true, "q": "Bを困らせて土地を高く買い取らせる目的で、Bの未登記を知りながらAから同じ土地を買い登記したCは、Bに所有権を主張できる。", "a": false, "why": "このように信義に反するほど悪質な人を背信的悪意者といい、177条の第三者に入りません（判例）。登記をしていても、登記のないBに負けます。", "eg": "知っているだけなら自由競争、嫌がらせ目的なら反則、という線引きです。", "law": "民法177条・1条2項・判例"}], "zu": [{"id": "z101", "sec": "1-1-3", "tk": true, "story": "Aは借金の取り立てを逃れるため、Bと相談して、土地をBに売ったことにした（うその売買）。登記はBの名義になった。Bはこれを自分の土地だとしてCに売った。Cはうその売買だと知らなかった。", "nodes": [{"k": "A", "x": 60, "y": 45, "sub": "もとの持ち主"}, {"k": "B", "x": 260, "y": 45, "sub": "うその名義人"}, {"k": "C", "x": 260, "y": 175, "sub": "知らずに買った"}], "edges": [{"f": "A", "t": "B", "l": "うその売買", "d": 1}, {"f": "B", "t": "C", "l": "売買"}], "q": "AはCに「土地を返せ」と言えるか。", "ch": ["言える（うその売買は無効だから）", "言えない（Cは善意の第三者だから）"], "ans": 1, "why": "うその売買は無効ですが、その無効は善意の第三者に主張できません。うその名義を作ったAには大きな落ち度があるので、知らずに買ったCが守られます。", "law": "民法94条1項・2項"}, {"id": "z102", "sec": "1-1-3", "tk": true, "story": "AはBにおどされて、土地をBに売った。Bはその土地をCに売った。Cはおどしの事実を知らず、知らないことに過失もなかった。その後、AはBとの売買を取り消した。", "nodes": [{"k": "A", "x": 60, "y": 45, "sub": "おどされた"}, {"k": "B", "x": 260, "y": 45, "sub": "おどした"}, {"k": "C", "x": 260, "y": 175, "sub": "善意・無過失"}], "edges": [{"f": "A", "t": "B", "l": "強迫で売買", "bad": 1}, {"f": "B", "t": "C", "l": "売買"}], "q": "AはCに「土地を返せ」と言えるか。", "ch": ["言える", "言えない"], "ans": 0, "why": "強迫による取消しは、善意無過失の第三者にも主張できます。第三者が守られる96条3項は、詐欺だけの決まりです。おどされたAには落ち度がないからです。", "law": "民法96条1項・3項"}, {"id": "z103", "sec": "1-1-5", "tk": true, "story": "AはBに土地を売ったが、Bは登記をしていなかった。その後Aが亡くなり、子のCが1人でAを相続した。Cは相続の登記をして「土地は自分のものだ」と言っている。", "nodes": [{"k": "A", "x": 60, "y": 45, "sub": "売主（死亡）"}, {"k": "B", "x": 260, "y": 45, "sub": "買主・登記なし"}, {"k": "C", "x": 60, "y": 175, "sub": "相続人・登記あり"}], "edges": [{"f": "A", "t": "B", "l": "売買"}, {"f": "A", "t": "C", "l": "相続", "d": 1}], "q": "土地の所有者として扱われるのはどちらか。", "ch": ["B（登記がなくても勝つ）", "C（登記があり、Bには登記がないから）"], "ans": 0, "why": "相続人CはAの立場をそのまま受け継ぐので、Bから見て第三者ではなく、売主と同じ当事者です。当事者どうしでは、登記がなくても所有権を主張できます。", "law": "民法896条・177条"}, {"id": "z201", "sec": "1-2-2", "tk": true, "story": "Aは自分のカメラをBに売ったが、まだ渡していなかった。その後Aは、同じカメラをCにも売り、Cに手渡した。", "nodes": [{"k": "A", "x": 160, "y": 40, "sub": "売主"}, {"k": "B", "x": 55, "y": 175, "sub": "1番目の買主"}, {"k": "C", "x": 265, "y": 175, "sub": "2番目の買主"}], "edges": [{"f": "A", "t": "B", "l": "①売買"}, {"f": "A", "t": "C", "l": "②売買＋引渡し", "good": 1}], "q": "カメラの所有権を主張できるのはどちらか。", "ch": ["B（先に買ったから）", "C（先に引渡しを受けたから）"], "ans": 1, "why": "動産の譲渡は、引渡しがなければ第三者に主張できません。契約の順番ではなく、先に引渡しを受けたCが勝ちます。", "law": "民法178条"}, {"id": "z202", "sec": "1-2-2", "tk": true, "story": "Aは自分の時計をBに貸していた。Bはそれを自分の物だと言ってCに売り、手渡した。Cは、Bの物だと信じていて、そう信じたことに過失もなかった。", "nodes": [{"k": "A", "x": 60, "y": 45, "sub": "本当の持ち主"}, {"k": "B", "x": 260, "y": 45, "sub": "借りていた人"}, {"k": "C", "x": 260, "y": 175, "sub": "善意・無過失"}], "edges": [{"f": "A", "t": "B", "l": "貸した", "d": 1}, {"f": "B", "t": "C", "l": "売買＋手渡し"}], "q": "時計の所有者になるのはどちらか。", "ch": ["A（もともとの持ち主だから）", "C（即時取得するから）"], "ans": 1, "why": "Cは取引で、平穏・公然に、善意無過失で占有を始めたので、即時取得により所有権を取得します。時計は盗品ではないので、Aは取り戻せません。AはBに損害賠償を求めることになります。", "law": "民法192条"}, {"id": "z203", "sec": "1-2-3", "tk": true, "story": "Aは土地をBに売ったが、Bは登記をしていなかった。その後Aは、同じ土地をCにも売り、Cは先に登記をした。", "nodes": [{"k": "A", "x": 160, "y": 40, "sub": "売主"}, {"k": "B", "x": 55, "y": 175, "sub": "①先に契約"}, {"k": "C", "x": 265, "y": 175, "sub": "②登記あり"}], "edges": [{"f": "A", "t": "B", "l": "①売買"}, {"f": "A", "t": "C", "l": "②売買＋登記", "good": 1}], "q": "土地の所有権を主張できるのはどちらか。", "ch": ["B（契約が先だから）", "C（登記が先だから）"], "ans": 1, "why": "不動産の物権の取得は、登記がなければ第三者に主張できません。二重譲渡は先に登記した方が勝ちます。", "law": "民法177条"}, {"id": "z204", "sec": "1-2-3", "tk": true, "story": "BはAから土地を買ったが、まだ登記をしていない。その土地には、何の権利もないXが勝手に住みついている。", "nodes": [{"k": "A", "x": 60, "y": 45, "sub": "売主"}, {"k": "B", "x": 260, "y": 45, "sub": "買主・登記なし"}, {"k": "X", "x": 260, "y": 175, "sub": "不法占拠者"}], "edges": [{"f": "A", "t": "B", "l": "売買"}, {"f": "B", "t": "X", "l": "出ていけ？", "d": 1}], "q": "Bは登記がなくても、Xに出ていくよう求められるか。", "ch": ["求められる", "求められない（登記が先に必要）"], "ans": 0, "why": "177条の第三者は、登記がないことを主張する正当な利益がある人に限られます。不法占拠者には正当な利益がないので、Bは登記なしで明け渡しを求められます（判例）。", "law": "民法177条・判例"}, {"id": "z205", "sec": "1-2-4", "tk": true, "story": "Aは土地をBに売ったが、Bは登記をしていなかった。Cは、Bに高く売りつけて困らせるつもりで、Aから同じ土地を買い、先に登記をした。", "nodes": [{"k": "A", "x": 160, "y": 40, "sub": "売主"}, {"k": "B", "x": 55, "y": 175, "sub": "①登記なし"}, {"k": "C", "x": 265, "y": 175, "sub": "背信的悪意者"}], "edges": [{"f": "A", "t": "B", "l": "①売買"}, {"f": "A", "t": "C", "l": "②売買＋登記", "bad": 1}], "q": "土地の所有権を主張できるのはどちらか。", "ch": ["B", "C（登記があるから）"], "ans": 0, "why": "嫌がらせ目的のCは背信的悪意者で、177条の第三者に入りません。登記があっても、登記のないBに所有権を主張できません（判例）。", "law": "民法177条・判例"}, {"id": "z206", "sec": "1-2-4", "tk": true, "story": "前の問題の続き。背信的悪意者Cは、事情をまったく知らないDに土地を売り、Dが登記をした。Dは、Bとの関係で背信的悪意者といえる事情はない。", "nodes": [{"k": "B", "x": 55, "y": 45, "sub": "①登記なし"}, {"k": "C", "x": 265, "y": 45, "sub": "背信的悪意者"}, {"k": "D", "x": 265, "y": 175, "sub": "何も知らない"}], "edges": [{"f": "C", "t": "D", "l": "売買＋登記", "good": 1}, {"f": "B", "t": "D", "l": "どちらが勝つ？", "d": 1}], "q": "土地の所有権を主張できるのはどちらか。", "ch": ["B（Cが背信的悪意者だから、その先も負ける）", "D（D自身は背信的悪意者ではないから）"], "ans": 1, "why": "背信的悪意者かどうかは、人ごとに判断します。D自身がBとの関係で背信的悪意者でなければ、Dは登記を備えてBに所有権を主張できます（判例）。", "law": "民法177条・判例"}]};
+const META = {"checked": "2026年12月", "toc": {"book": "山本浩司のオートマシステム1 民法Ⅰ 第14版（2025年10月刊）", "note": "章と節の見出しだけを本の目次から写したもの。本文は使わない。p はその節が始まるページ", "parts": [{"n": 1, "title": "基本編", "chapters": [{"n": 1, "title": "民法の本質", "secs": [["利益衡量", 2], ["法律的に考えるとどうなるのか", 6], ["帰責事由", 14], ["占有の意味は？", 17], ["包括承継の意味", 23]]}, {"n": 2, "title": "物権の世界　生存競争は食うか食われるか", "secs": [["民法の全体像", 27], ["物権の世界　動産の場合", 28], ["物権の世界　不動産の場合", 33], ["背信的悪意者", 38]]}, {"n": 3, "title": "債権の世界　自由と強制は表裏", "secs": [["債権の世界の原理", 43], ["契約自由の原則", 49], ["約束は守られなければならない", 51], ["破産がわかれば民法がわかる", 55], ["担保物権の理解はとても重大だ", 56], ["約束がなければ守らなくてもいい", 59], ["一度結んだ契約を「やめた」といえるか", 67], ["契約による債権と契約によらない債権", 73], ["帰責事由　損害賠償の話", 81], ["請求権競合", 84], ["履行に代わる損害賠償と代償請求権", 86], ["契約解除　債権者を契約の拘束力から解放する手段", 89], ["解除をするとどうなるのか", 94], ["危険負担はババ抜きの話", 99], ["人的担保", 107]]}, {"n": 4, "title": "物権と債権どちらが強いか", "secs": [["債務者の無資力への債権者の対抗手段", 111], ["債権譲渡と対抗要件", 123], ["債権の消滅事由と相殺の担保的効力", 137], ["物権的請求権", 140], ["不動産賃借権の物権化", 142]]}, {"n": 5, "title": "担保物権の仕組み", "secs": [["抵当権とは何者か", 148], ["担保権の性質", 153], ["付従性", 154], ["随伴性", 154], ["不可分性", 155], ["物上代位性", 156]]}]}, {"n": 2, "title": "民法総則編", "chapters": [{"n": 1, "title": "代理という精緻なシステム", "secs": [["民法総則の山場は代理にある", 160], ["代理の三要素が欠けるとき「顕名」がないとどうなるか", 163], ["代理の三要素が欠けるとき「代理権」がないとどうなるか", 165], ["表見代理とは", 167], ["表見代理の3類型", 169], ["不確定無効って何？", 175], ["無権代理人の責任", 182], ["無権代理人、責任逃れの秘策は通用するか？", 189], ["代理の三要素が欠けるとき「代理行為に瑕疵」があるとどうなるか", 191], ["代理人と能力の問題", 196], ["代理人の権限濫用の問題について", 197], ["任意代理と法定代理", 199], ["復代理の話", 204], ["無権代理と相続　代理部門の超重要な応用問題", 211], ["双方代理・自己契約", 229]]}, {"n": 2, "title": "時効　時がもたらす理外の理", "secs": [["時効とは", 234], ["どうしたら時効取得できるか", 239], ["短期取得時効とは", 242], ["占有の二面性", 247], ["賃借権を時効取得できるか", 249], ["消滅時効　どうやって時効を止めるか", 259], ["債権の行使とは？", 262], ["時効の援用とは", 270], ["時効の効力", 271], ["時効の利益の放棄", 274], ["消滅時効の起算点", 276], ["消滅時効と除斥期間", 276]]}, {"n": 3, "title": "意思表示の無効について", "secs": [["心裡留保と身分行為", 277], ["民法94条2項類推適用", 279], ["民法94条2項の「善意の第三者」の範囲", 283], ["転得者はどうなるか？民法94条2項のいわゆる1つの大問題", 288]]}, {"n": 4, "title": "制限行為能力　えこひいきの論理", "secs": [["制限行為能力とはどういう制度か", 295], ["未成年者について", 296], ["未成年者が単独でできること", 297], ["成年後見の問題", 299], ["取消権は誰にあるのか", 310], ["追認とは何か", 314], ["法定追認", 317], ["相手方の対抗手段", 322]]}, {"n": 5, "title": "瑕疵ある意思表示　錯誤・詐欺・強迫について", "secs": [["錯誤", 326], ["第三者による詐欺・強迫", 330], ["取消し前に出現した第三者", 333], ["取消し後に出現した第三者", 337]]}, {"n": 6, "title": "民法総則編の番外シリーズ", "secs": [["不在者の財産管理", 341], ["失踪宣告", 344], ["同時死亡の推定", 351], ["意思表示の効力の発生", 353], ["法人の基本", 356], ["果実、元物、不動産および動産", 359], ["条件", 361], ["期間", 371]]}]}]}, "about": "章と節の並びは『山本浩司のオートマシステム1 民法Ⅰ』（第14版）の目次に合わせています。問題と要点カードは本の文章を写したものではなく、このアプリのために作ったオリジナルです。正誤は2026年12月時点の民法の条文と判例で確かめています。法律は改正されることがあるので、本番の前には最新のテキストでも確かめてください。"};
+const KEY = "shihou5min.v1";
+const APP = "shihou-5min";
+/* ---------- 目次と問題 ---------- */
+const SECS=[]; /* 本の節を順番に並べたもの */
+for(const p of META.toc.parts) for(const c of p.chapters) c.secs.forEach(([t,pg],i)=>SECS.push({key:`${p.n}-${c.n}-${i+1}`,part:p.n,partT:p.title,ch:c.n,chT:c.title,n:i+1,t,pg}));
+const SI=Object.fromEntries(SECS.map((s,i)=>[s.key,i]));
+const CARDS=DATA.cards||[], OX=DATA.ox||[], ZU=DATA.zu||[];
+const IT=Object.assign(Object.create(null),Object.fromEntries([...CARDS.map(x=>[x.id,{...x,ty:"card"}]),...OX.map(x=>[x.id,{...x,ty:"ox"}]),...ZU.map(x=>[x.id,{...x,ty:"zu"}])]));
+const QS=[...OX,...ZU].sort((a,b)=>SI[a.sec]-SI[b.sec]||(a.id<b.id?-1:1)); /* 採点する問題（○×と図つき） */
+const isQ=id=>IT[id]&&IT[id].ty!=="card";
+const IV={1:3,2:7,3:14,4:30,5:60};
+const PER={card:1,ox:4,zu:1}; /* 毎日5分の中身 */
+const SVG_O='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/></svg>';
+const SVG_X='<svg viewBox="0 0 64 64"><path d="M14 14l36 36M50 14L14 50"/></svg>';
+const markO='<span class="ans-mark"><svg viewBox="0 0 24 24" style="stroke:var(--yes)"><circle cx="12" cy="12" r="8"/></svg></span>';
+const markX='<span class="ans-mark"><svg viewBox="0 0 24 24" style="stroke:var(--no)"><path d="M5 5l14 14M19 5L5 19"/></svg></span>';
+const ABC="ABCD";
+
+/* ---------- 日付 ---------- */
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>ymd(new Date());
+function addDays(s,n){const [y,m,d]=s.split("-").map(Number);return ymd(new Date(y,m-1,d+n));}
+const isDate=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s);
+
+/* ---------- 保存 ---------- */
+const HOURS=[...Array(19)].map((_,i)=>i+5); /* 通知の時刻：5時〜23時 */
+function blank(){return {v:1,theme:"auto",read:"",prog:{},seen:{},days:{},sess:null,doneDate:"",lastBackup:0,since:Date.now(),push:null,pushHour:21,pushAsked:false};}
+function okAns(id,c){const it=IT[id];return it.ty==="ox"?typeof c==="boolean":Number.isInteger(c)&&c>=0&&c<it.ch.length;}
+function sanitize(o){
+  const s=blank();if(!o||typeof o!=="object") return s;
+  if(["auto","light","dark"].includes(o.theme)) s.theme=o.theme;
+  if(typeof o.read==="string"&&SI[o.read]!==undefined) s.read=o.read;
+  if(o.prog&&typeof o.prog==="object") for(const [id,p] of Object.entries(o.prog)){
+    if(!isQ(id)||!p||typeof p!=="object") continue;
+    const b=Number.isInteger(p.b)?Math.min(5,Math.max(0,p.b)):0;
+    const n=Number.isInteger(p.n)&&p.n>0?p.n:0,k=Number.isInteger(p.k)&&p.k>=0?Math.min(p.k,n):0;
+    if(!n) continue;
+    s.prog[id]={b,n,k,due:isDate(p.due)?p.due:today(),lt:isDate(p.lt)?p.lt:"",lo:p.lo===true,c:okAns(id,p.c)?p.c:undefined};
+  }
+  if(o.seen&&typeof o.seen==="object") for(const [id,d] of Object.entries(o.seen)) if(IT[id]&&IT[id].ty==="card"&&isDate(d)) s.seen[id]=d;
+  if(o.days&&typeof o.days==="object") for(const [d,c] of Object.entries(o.days)) if(isDate(d)&&Number.isInteger(c)&&c>0) s.days[d]=c;
+  const ss=o.sess;
+  if(ss&&typeof ss==="object"&&Array.isArray(ss.ids)&&isDate(ss.date)){
+    const ids=ss.ids.filter(id=>IT[id]);
+    if(ids.length){
+      const i=Number.isInteger(ss.i)?Math.min(Math.max(0,ss.i),ids.length):0;
+      const cur=ids[i];
+      s.sess={mode:["today","more","sec","weak"].includes(ss.mode)?ss.mode:"today",label:typeof ss.label==="string"?ss.label:"",date:ss.date,ids,i,
+        res:Array.isArray(ss.res)?ss.res.filter(r=>r&&isQ(r.id)&&typeof r.ok==="boolean").map(r=>({id:r.id,ok:r.ok})):[],
+        ans:cur&&isQ(cur)&&okAns(cur,ss.ans)?ss.ans:null,
+        re:ss.re&&typeof ss.re==="object"?Object.fromEntries(Object.keys(ss.re).filter(k=>isQ(k)).map(k=>[k,1])):{}};
+    }
+  }
+  if(isDate(o.doneDate)) s.doneDate=o.doneDate;
+  if(typeof o.lastBackup==="number") s.lastBackup=o.lastBackup;
+  if(typeof o.since==="number") s.since=o.since;
+  if(o.push&&typeof o.push==="object"&&/^[0-9a-f-]{36}$/.test(o.push.id||"")) s.push={id:o.push.id,sent:typeof o.push.sent==="string"?o.push.sent:""};
+  if(HOURS.includes(o.pushHour)) s.pushHour=o.pushHour;
+  if(o.pushAsked===true) s.pushAsked=true;
+  return s;
+}
+function load(){try{return sanitize(JSON.parse(localStorage.getItem(KEY)||"null"));}catch(e){return blank();}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast("保存できませんでした");}}
+let S=load();
+/* 正答を直したときのため、最後に選んだ答えから正誤を付け直す（何度呼んでも同じ） */
+function rightAns(id){const it=IT[id];return it.ty==="ox"?it.a:it.ans;}
+function rescore(){for(const [id,p] of Object.entries(S.prog)) if(p.c!==undefined) p.lo=(p.c===rightAns(id));}
+rescore();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+
+/* ---------- 見た目 ---------- */
+function applyTheme(){
+  const t=S.theme,el=document.documentElement;
+  if(t==="light"||t==="dark") el.setAttribute("data-theme",t); else el.removeAttribute("data-theme");
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{
+    const dark=t==="dark"||(t!=="light"&&/dark/.test(m.media||""));
+    m.setAttribute("content",dark?"#000000":"#f2f2f7");
+  });
+}
+applyTheme();
+
+/* ---------- 小物 ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let toastT;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2200);}
+function status(id){const p=S.prog[id];if(!p) return 0;if(p.b>=3) return 3;if(p.b===0) return 1;return 2;}
+function streak(){let d=today(),n=0;if(!S.days[d]) d=addDays(d,-1);while(S.days[d]){n++;d=addDays(d,-1);}return n;}
+const readIdx=()=>S.read?SI[S.read]:-1;
+const open=it=>SI[it.sec]<=readIdx(); /* 本で読み終えた節までの問題だけ出す */
+const secOf=k=>SECS[SI[k]];
+const secShort=k=>{const s=secOf(k);return `第${s.part}部 第${s.ch}章 ${s.n}．${s.t}`;};
+function dueList(ty){const t=today();return Object.entries(S.prog).filter(([id,p])=>IT[id].ty===ty&&p.due<=t&&open(IT[id])).sort((a,b)=>a[1].due<b[1].due?-1:a[1].due>b[1].due?1:SI[IT[a[0]].sec]-SI[IT[b[0]].sec]).map(([id])=>id);}
+function newList(ty){return (ty==="ox"?OX:ZU).filter(q=>!S.prog[q.id]&&open(q)).map(q=>q.id);}
+/* 今日のカード：まだ読んでいないものを本の順に。全部読んだら、苦手な問題がある節のカード、なければいちばん前に読んだカード */
+function pickCard(){
+  const cs=CARDS.filter(open);if(!cs.length) return null;
+  const un=cs.find(c=>!S.seen[c.id]);if(un) return un.id;
+  const weakSec=new Set(Object.keys(S.prog).filter(id=>status(id)===1&&open(IT[id])).map(id=>IT[id].sec));
+  const pool=cs.filter(c=>weakSec.has(c.sec));
+  const arr=(pool.length?pool:cs).slice().sort((a,b)=>S.seen[a.id]<S.seen[b.id]?-1:S.seen[a.id]>S.seen[b.id]?1:0);
+  return arr[0].id;
+}
+function todayPlan(){
+  const card=pickCard();
+  const ox=dueList("ox").concat(newList("ox")).slice(0,PER.ox);
+  const zu=dueList("zu").concat(newList("zu")).slice(0,PER.zu);
+  return {card,ox,zu,ids:[...(card?[card]:[]),...ox,...zu],rev:dueList("ox").slice(0,PER.ox).length+dueList("zu").slice(0,PER.zu).length};
+}
+function tkChip(it){return it.tk?'<span class="chip tk">宅建にも出る</span>':"";}
+
+/* ---------- タブ ---------- */
+let tab="today",bookCh=null;
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b) return;tab=b.dataset.t;bookCh=null;render();$("main").scrollTop=0;};
+function render(){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  ({today:rToday,book:rBook,stats:rStats,set:rSet})[tab]();
+}
+function head(t,s){$("ttl").textContent=t;$("sub").textContent=s||"";}
+function goBook(){tab="book";bookCh=null;render();$("main").scrollTop=0;}
+
+/* 今日 */
+function rToday(){
+  const t=today(),st=streak();
+  head("今日",new Date().toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"short"}));
+  let h="";
+  const days=(Date.now()-(S.lastBackup||S.since))/864e5;
+  if(Object.keys(S.prog).length&&days>=30) h+=`<div class="notice"><div class="grow">最後のバックアップから30日以上たちました。記録を守るために保存しておきましょう。</div><button onclick="backup()">保存</button></div>`;
+  h+=guideCard();
+  const ss=S.sess,going=ss&&ss.date===t&&ss.i<ss.ids.length&&(ss.mode==="today"||ss.mode==="more");
+  h+=`<div class="hero"><div class="ring"></div>`;
+  if(readIdx()<0){
+    h+=`<div class="lbl">はじめに</div><div class="done">本のどこまで読んだか<br>教えてください</div><div class="mix">オートマシステム民法Ⅰで読み終えた節に印をつけると、そこまでの問題が毎日出ます。</div><button class="btn" onclick="goBook()">読んだところを選ぶ</button>`;
+  }else if(going){
+    const left=ss.ids.length-ss.i;
+    h+=`<div class="lbl">今日の5分 ・ とちゅう</div><div class="big">${left}<small>こ のこり</small></div><div class="mix">${ss.res.length}問 解きました</div><button class="btn" onclick="resume()">続きから</button>`;
+  }else if(S.doneDate===t){
+    const more=dueList("ox").length+dueList("zu").length+newList("ox").length+newList("zu").length;
+    h+=`<div class="lbl">今日の5分</div><div class="done">今日の分は終わりです</div><div class="mix">${S.days[t]||0}こ こなしました。また明日。</div>`;
+    h+=more?`<button class="btn ghost" onclick="startMore()">もう少し解く（${Math.min(more,10)}問）</button>`:`<div class="mix" style="margin-top:8px">読んだ範囲の問題は全部解きました。本を読み進めたら「本と問題」で印をつけましょう。</div>`;
+  }else{
+    const pl=todayPlan();
+    if(pl.ids.length){
+      h+=`<div class="lbl">今日の5分</div><div class="big">${pl.ids.length}<small>こ</small></div>`;
+      h+=`<div class="menu">${pl.card?"<span>要点カード 1枚</span>":""}${pl.ox.length?`<span>○× ${pl.ox.length}問</span>`:""}${pl.zu.length?`<span>図つき ${pl.zu.length}問</span>`:""}</div>`;
+      h+=`<div class="mix" style="margin-top:8px">${pl.rev?`うち復習 ${pl.rev}問`:"新しい問題から出します"}</div><button class="btn" onclick="startToday()">始める</button>`;
+    }else{
+      h+=`<div class="lbl">今日の5分</div><div class="done">読んだ範囲の問題は<br>全部手をつけました</div><div class="mix">本を読み進めたら「本と問題」で印をつけてください。復習の日が来た問題はここに出ます。</div><button class="btn ghost" onclick="goBook()">読んだところを進める</button>`;
+    }
+  }
+  h+=`</div>`;
+  if(readIdx()>=0){
+    const s=SECS[readIdx()];
+    h+=`<button class="where" onclick="goBook()"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg></span><span class="grow"><small>本で読んだところ（${s.pg}ページまで）</small><b>${esc(secShort(s.key))}</b></span><span class="chev" style="color:var(--sub)">›</span></button>`;
+  }
+  const learned=QS.filter(q=>status(q.id)===3).length;
+  h+=`<div class="stats3"><div class="stat fire"><b>${st}</b><span>連続日数</span></div><div class="stat"><b>${Object.keys(S.prog).length}</b><span>解いた問題</span></div><div class="stat"><b>${learned}</b><span>覚えた / ${QS.length}</span></div></div>`;
+  h+=`<div class="week">`;
+  const wd="日月火水木金土";
+  for(let i=6;i>=0;i--){const d=addDays(t,-i);const [y,m,dd]=d.split("-").map(Number);const w=new Date(y,m-1,dd).getDay();
+    h+=`<div class="${i?"":"today"}"><i class="${S.days[d]?"on":""}">✓</i>${wd[w]}</div>`;}
+  h+=`</div><p class="ft">毎日、要点カード1枚・○×4問・図つき1問を出します。間違えた問題は次の日に、正解した問題は3日後・1週間後・2週間後…と間をあけてもう一度出ます。3回続けて正解すると「覚えた」になります。</p>`;
+  $("main").innerHTML=h;
+}
+
+/* 本と問題 */
+function chItems(p,c){const ks=new Set(SECS.filter(s=>s.part===p&&s.ch===c).map(s=>s.key));return {cards:CARDS.filter(x=>ks.has(x.sec)),qs:QS.filter(x=>ks.has(x.sec))};}
+function rBook(){
+  if(bookCh) return rChapter(bookCh[0],bookCh[1]);
+  head("本と問題","オートマシステム 民法Ⅰ");
+  let h="";
+  const ri=readIdx(),last=SECS[SECS.length-1];
+  h+=`<div class="bookbox"><small>読んだところ</small><b>${ri<0?"まだ選んでいません":esc(secShort(SECS[ri].key))}</b><div class="bar"><i class="g" style="width:${ri<0?0:Math.min(100,SECS[ri].pg/last.pg*100)}%"></i></div><small style="display:block;margin-top:6px">章を開いて、読み終えた節を押してください。そこまでの問題が「今日」に出ます。</small></div>`;
+  for(const p of META.toc.parts){
+    h+=`<div class="hd">第${p.n}部 ${esc(p.title)}</div><div class="group">`;
+    for(const c of p.chapters){
+      const {cards,qs}=chItems(p.n,c.n),n=qs.length;
+      const secs=SECS.filter(s=>s.part===p.n&&s.ch===c.n),rd=secs.filter(s=>SI[s.key]<=ri).length;
+      const cnt=[0,0,0,0];qs.forEach(q=>cnt[status(q.id)]++);
+      h+=`<button class="row tap" onclick="openCh(${p.n},${c.n})"><div class="grow"><div class="chname">第${c.n}章 ${esc(c.title)}</div>
+        <div class="chsub">読んだ ${rd}/${secs.length}節 ・ ${n?`問題 ${n}問 ・ 覚えた ${cnt[3]}`:"問題は準備中"}</div>
+        ${n?`<div class="bar"><i class="g" style="width:${cnt[3]/n*100}%"></i><i class="y" style="width:${cnt[2]/n*100}%"></i><i class="r" style="width:${cnt[1]/n*100}%"></i></div>`:""}</div><span class="chev">›</span></button>`;
+    }
+    h+=`</div>`;
+  }
+  h+=`<div class="legend"><span><i class="dot s3"></i>覚えた</span><span><i class="dot s2"></i>練習中</span><span><i class="dot s1"></i>苦手</span><span><i class="dot"></i>まだ</span></div>`;
+  h+=`<p class="ft">問題は少しずつ増やしていきます。いまは第1部の第1章・第2章の分があります。</p>`;
+  $("main").innerHTML=h;
+}
+function openCh(p,c){bookCh=[p,c];render();$("main").scrollTop=0;}
+function rChapter(p,c){
+  const P=META.toc.parts.find(x=>x.n===p),C=P.chapters.find(x=>x.n===c);
+  const secs=SECS.filter(s=>s.part===p&&s.ch===c),ri=readIdx();
+  head(`第${c}章`,C.title);
+  let h=`<button class="back" onclick="bookCh=null;render()">‹ 本と問題</button>`;
+  h+=`<div class="hd">読み終えた節を押すと、そこまでに印がつきます</div><div class="group">`;
+  for(const s of secs){
+    const i=SI[s.key],on=i<=ri;
+    const nq=QS.filter(q=>q.sec===s.key).length;
+    h+=`<button class="row tap" onclick="markRead('${s.key}')"><span class="rd ${on?"on":""} ${i===ri?"cur":""}">✓</span><div class="grow"><div style="font-size:16px;line-height:1.4">${s.n}．${esc(s.t)}</div><div class="soon">${s.pg}ページ ・ ${nq?`問題 ${nq}問`:"問題は準備中"}</div></div></button>`;
+  }
+  h+=`</div><p class="ft">印を外したいときは、ひとつ前の節を押してください。</p>`;
+  const {cards,qs}=chItems(p,c);
+  if(cards.length||qs.length){
+    const opened=qs.filter(open);
+    h+=`<div class="hd">この章の問題</div>`;
+    h+=opened.length?`<button class="btn" onclick="startSec(${p},${c})">読んだ節の問題を解く（${opened.length}問）</button>`:`<div class="group"><div class="row" style="color:var(--sub);font-size:15px">読んだ節に印をつけると解けるようになります</div></div>`;
+    for(const s of secs){
+      const cs=cards.filter(x=>x.sec===s.key),q=qs.filter(x=>x.sec===s.key);if(!cs.length&&!q.length) continue;
+      h+=`<div class="hd">${s.n}．${esc(s.t)}</div><div class="group">`;
+      cs.forEach(x=>h+=`<button class="row tap" onclick="showCard('${x.id}')"><span class="chip cd">カード</span><div class="qline">${esc(x.title)}</div></button>`);
+      q.forEach(x=>h+=`<button class="row tap" onclick="showQ('${x.id}')"><i class="dot s${status(x.id)}"></i><div class="qline">${x.ty==="zu"||IT[x.id].ty==="zu"?"【図】"+esc(x.q):esc(x.q)}</div></button>`);
+      h+=`</div>`;
+    }
+  }
+  $("main").innerHTML=h;
+}
+function markRead(k){
+  const i=SI[k],ri=readIdx();
+  if(i===ri) return toast("ここまで読んだことになっています");
+  S.read=k;save();render();
+  const n=QS.filter(open).length;
+  toast(`${secShort(k)} まで読みました（問題 ${n}問）`);
+}
+function showCard(id){openSheet(cardHtml(IT[id]));}
+function cardHtml(c){
+  return `<div class="chips"><span class="chip cd">要点カード</span>${tkChip(c)}</div><div class="secname">${esc(secShort(c.sec))}</div><div class="pcard"><h2>${esc(c.title)}</h2><ol>${c.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`;
+}
+function showQ(id){
+  const q=IT[id],p=S.prog[id];
+  let h=`<div class="chips"><span class="chip">${q.ty==="zu"?"図つき問題":"○×"}</span>${tkChip(q)}</div><div class="secname">${esc(secShort(q.sec))}</div>`;
+  if(q.ty==="ox"){
+    h+=`<div class="qcard"><div class="qtext">${esc(q.q)}</div></div><div class="ex" style="font-size:17px;font-weight:700">答え ${q.a?markO+" 正しい":markX+" 誤り"}</div>`;
+    h+=`<div class="ex"><h3>なぜ？</h3>${esc(q.why)}</div><div class="ex eg"><h3>たとえると</h3>${esc(q.eg)}</div>`;
+  }else{
+    h+=zuHtml(q)+`<div class="choices">${q.ch.map((c,i)=>`<button class="cho ${i===q.ans?"right":""}" disabled><span class="lt">${ABC[i]}</span><span>${esc(c)}</span></button>`).join("")}</div><div class="ex"><h3>なぜ？</h3>${esc(q.why)}</div>`;
+  }
+  h+=`<p class="law">${esc(q.law)}</p>`;
+  if(p) h+=`<p class="law">これまで ${p.n}回 解いて ${p.k}回 正解</p>`;
+  openSheet(h);
+}
+
+/* ---------- 図 ---------- */
+function diagram(z){
+  const N=Object.fromEntries(z.nodes.map(n=>[n.k,n])),R=24;
+  let s=`<svg viewBox="0 0 320 222" role="img" aria-label="登場人物の関係図"><defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>`;
+  for(const e of z.edges){
+    const a=N[e.f],b=N[e.t],dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+    const o1=(Math.abs(dx)<Math.abs(dy)&&dy>0&&a.sub)?R+26:R+3; /* 下向きの縦の矢印は、上の丸の説明文の下から引く */
+    const x1=a.x+ux*o1,y1=a.y+uy*o1,x2=b.x-ux*(R+5),y2=b.y-uy*(R+5),mx=(x1+x2)/2,my=(y1+y2)/2;
+    const w=e.l.length*13.5+14;
+    const col=e.good?"var(--ok)":e.bad?"var(--no)":"var(--sub)";
+    s+=`<g class="eg ${e.d?"d":""} ${e.good?"good":""} ${e.bad?"bad":""}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah)" style="stroke:${col}"/>
+      <rect x="${mx-w/2}" y="${my-12}" width="${w}" height="24" rx="12"/><text x="${mx}" y="${my}">${esc(e.l)}</text></g>`;
+  }
+  for(const n of z.nodes) s+=`<g class="nd"><circle cx="${n.x}" cy="${n.y}" r="${R}"/><text class="k" x="${n.x}" y="${n.y}">${esc(n.k)}</text>${n.sub?`<text class="s" x="${n.x}" y="${n.y+R+15}">${esc(n.sub)}</text>`:""}</g>`;
+  return s+`</svg>`;
+}
+function zuHtml(z){return `<div class="zu">${diagram(z)}</div><div class="story">${esc(z.story)}</div><div class="zq">${esc(z.q)}</div>`;}
+
+/* 成績 */
+function rStats(){
+  head("成績","これまでの記録");
+  const t=today();
+  let total=0,ok=0;for(const p of Object.values(S.prog)){total+=p.n;ok+=p.k;}
+  let h=`<div class="stats3" style="margin-top:0"><div class="stat"><b>${total}</b><span>解いた回数</span></div><div class="stat"><b>${total?Math.round(ok/total*100):0}%</b><span>正答率</span></div><div class="stat fire"><b>${streak()}</b><span>連続日数</span></div></div>`;
+  h+=`<div class="hd">この5週間</div><div class="heat">`;
+  const [y,m,d]=t.split("-").map(Number);const dow=new Date(y,m-1,d).getDay();
+  const start=addDays(t,-(28+dow));
+  for(let i=0;i<35;i++){const dd=addDays(start,i);const c=S.days[dd]||0;
+    const cls=dd>t?"fut":c>=10?"h3":c>=5?"h2":c>0?"h1":"";h+=`<i class="${cls}${dd===t?" td":""}" title="${dd} ${c}こ"></i>`;}
+  h+=`</div><div class="hd">章ごとの正答率</div><div class="group">`;
+  let any=false;
+  for(const p of META.toc.parts) for(const c of p.chapters){
+    const {qs}=chItems(p.n,c.n);if(!qs.length) continue;any=true;
+    let n=0,k=0;qs.forEach(q=>{const pr=S.prog[q.id];if(pr){n+=pr.n;k+=pr.k;}});
+    h+=`<div class="row"><div class="grow">第${p.n}部 第${c.n}章<div class="bar"><i class="g" style="width:${n?k/n*100:0}%"></i></div></div><span class="pct">${n?Math.round(k/n*100)+"%":"—"}</span></div>`;
+  }
+  if(!any) h+=`<div class="row" style="color:var(--sub)">まだ記録がありません</div>`;
+  h+=`</div>`;
+  const weak=QS.filter(q=>status(q.id)===1).map(q=>q.id);
+  h+=`<div class="hd">苦手な問題（次の復習で正解すると外れます）</div>`;
+  if(weak.length){
+    h+=`<button class="btn" onclick="startWeak()">苦手だけ解く（${weak.length}問）</button><div class="group" style="margin-top:12px">`;
+    weak.forEach(id=>{h+=`<button class="row tap" onclick="showQ('${id}')"><i class="dot s1"></i><div class="qline">${IT[id].ty==="zu"?"【図】":""}${esc(IT[id].q)}</div></button>`;});
+    h+=`</div>`;
+  }else h+=`<div class="group"><div class="row" style="color:var(--sub)">いまは苦手な問題はありません</div></div>`;
+  $("main").innerHTML=h;
+}
+
+/* 設定 */
+function rSet(){
+  head("設定","");
+  const th=[["auto","自動（iPhoneの設定に合わせる）"],["light","ライト（白）"],["dark","ダーク（黒）"]];
+  let h=`<div class="hd">見た目</div><div class="group">`;
+  th.forEach(([v,l])=>h+=`<button class="row tap ${S.theme===v?"sel":""}" onclick="setTheme('${v}')"><span class="grow">${l}</span><span class="check">✓</span></button>`);
+  h+=`</div>`+pushSection();
+  const lb=S.lastBackup?new Date(S.lastBackup).toLocaleDateString("ja-JP"):"まだありません";
+  h+=`<div class="hd">バックアップ</div><div class="group"><button class="row tap tint" onclick="backup()"><span class="grow">バックアップを保存</span></button><button class="row tap tint" onclick="$('fileIn').click()"><span class="grow">バックアップから戻す</span></button></div>
+    <p class="ft">記録はこの iPhone の中だけにあります。ホーム画面のアイコンを消すと記録も消えるので、ときどき保存してください。最後の保存：${lb}</p>`;
+  h+=`<div class="group" style="margin-top:22px"><button class="row tap danger" onclick="resetAll()"><span class="grow">学習の記録をすべて消す</span></button></div>`;
+  h+=`<div class="hd">このアプリの問題について</div><div class="group"><div class="row" style="font-size:14px;line-height:1.6;color:var(--sub)">${esc(META.about||"")}</div></div>`;
+  $("main").innerHTML=h;
+}
+/* ---------- 勉強していない日の通知（サーバー：push-server/） ----------
+   サーバーに送るのは、通知の宛先・「次に通知してよい日付」・通知の時刻だけ。
+   今日もう解いていれば、日付を明日にして送る。文面は sw.js（push-sw.js）が作る */
+const PUSH_URL="https://shihou-5min-push.tatsushik0720-maker.workers.dev";
+const VAPID_PUBLIC="BCFqhdvtfobwPRaNCeGfWH39tLf9urnSRqae3mSpe9ycFz_yrSerpHoEyu6zLIYeeudnw6G2q8c747DvSeXCwUk";
+const isStandalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+const pushReady=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+function b64uToBytes(s){const b=atob(s.replace(/-/g,"+").replace(/_/g,"/")+"===".slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0));}
+function withTimeout(p,ms){return Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),ms))]);}
+const nextNotify=()=>S.days[today()]?addDays(today(),1):today();
+const hourLabel=h=>`${h<12?"朝":h<17?"昼":"夜"}${h<=12?h:h-12}時（${h}:00）`;
+async function pushPost(path,body,keepalive){
+  const r=await fetch(PUSH_URL+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),keepalive:!!keepalive});
+  let j={};try{j=await r.json();}catch(e){}
+  return {status:r.status,ok:r.ok,j};
+}
+/* 通知が届いたときに連続日数を書けるよう、IndexedDB にも残す */
+let lastSt="";
+function writeSt(){
+  let last="";for(const d of Object.keys(S.days)) if(d>last) last=d;
+  const st={streak:streak(),last},key=JSON.stringify(st);if(key===lastSt) return;lastSt=key;
+  try{
+    const r=indexedDB.open(APP,1);
+    r.onupgradeneeded=()=>r.result.createObjectStore("kv");
+    r.onsuccess=()=>{const db=r.result;try{const tx=db.transaction("kv","readwrite");tx.objectStore("kv").put(st,"st");tx.oncomplete=tx.onerror=()=>db.close();}catch(e){db.close();}};
+  }catch(e){}
+}
+let pushBusy=false,pushAgain=false;
+async function syncPush(keepalive){
+  if(!S.push) return;
+  if(pushBusy){pushAgain=true;return;}
+  const next=nextNotify(),key=next+"|"+S.pushHour;if(key===S.push.sent) return;
+  pushBusy=true;
+  try{
+    const r=await pushPost("/schedule",{id:S.push.id,next,hour:S.pushHour},keepalive);
+    if(r.ok){S.push.sent=key;save();}
+    else if(r.status===404){S.push=null;save();if(tab==="set") render();}
+  }catch(e){}
+  pushBusy=false;
+  if(pushAgain){pushAgain=false;await syncPush(keepalive);}
+}
+function afterStudy(){writeSt();syncPush();}
+function pushSection(){
+  let h=`<div class="hd">通知</div><div class="group"><label class="row"><span class="grow">勉強していない日に知らせる</span><input type="checkbox" class="switch" id="pushSw" ${S.push?"checked":""} onchange="togglePush(this.checked,this)"></label>`;
+  if(S.push){
+    h+=`<label class="row"><span class="grow">通知の時刻</span><select onchange="setHour(Number(this.value))">${HOURS.map(n=>`<option value="${n}" ${S.pushHour===n?"selected":""}>${n}:00</option>`).join("")}</select></label>`;
+    h+=`<button class="row tap tint" onclick="pushTest()"><span class="grow">テスト通知を送る</span></button>`;
+  }
+  h+=`</div><p class="ft">${!isStandalone()?"通知は、ホーム画面のアイコンから開いたときに設定できます。":"その日にまだ何も解いていないときだけ、選んだ時刻に通知が届きます。サーバーに送るのは、通知の宛先と「次に通知してよい日付」と時刻だけで、解いた問題や成績は送りません。"}</p>`;
+  return h;
+}
+function guideCard(){
+  if(!isStandalone()) return `<div class="notice col"><b>ホーム画面に追加して使ってください</b><ol><li>Safari の下にある共有ボタン（□に↑）を押す</li><li>「ホーム画面に追加」→「追加」</li><li>ホーム画面のアイコンから開く</li></ol><div>アイコンから開くと、全画面で使えて、勉強していない日の通知も受け取れます。Safari で解いた記録は、アイコンの方に引き継がれないことがあります。</div></div>`;
+  if(!S.push&&!S.pushAsked&&pushReady()&&readIdx()>=0) return `<div class="notice col"><b>勉強していない日に通知しますか？</b><div>その日にまだ解いていないときだけ、${hourLabel(S.pushHour)}にお知らせします。時刻は設定から好きな時間に変えられます。</div><div class="acts"><button class="sub" onclick="S.pushAsked=true;save();render()">あとで</button><button onclick="S.pushAsked=true;save();togglePush(true,null)">通知をオンにする</button></div></div>`;
+  return "";
+}
+async function togglePush(on,el){
+  const fail=m=>{if(el){el.checked=!on;el.disabled=false;}toast(m);render();};
+  if(!on){
+    if(el) el.disabled=true;
+    try{const reg=await withTimeout(navigator.serviceWorker.ready,5000);const sub=await reg.pushManager.getSubscription();if(sub) await sub.unsubscribe();}catch(e){}
+    try{if(S.push) await pushPost("/unsubscribe",{id:S.push.id});}catch(e){}
+    S.push=null;save();render();toast("通知を止めました");return;
+  }
+  if(!isStandalone()||!pushReady()) return fail("通知は、ホーム画面のアイコンから開いたときに設定できます");
+  /* 許可はタップの直後に聞く（間に待ちが入ると、iPhone が許可の画面を出さない） */
+  let perm="denied";try{perm=await Notification.requestPermission();}catch(e){}
+  if(perm!=="granted") return fail("通知が許可されていません。iPhone の「設定」→「通知」から許可できます");
+  if(el) el.disabled=true;
+  try{
+    const reg=await withTimeout(navigator.serviceWorker.ready,10000);
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(VAPID_PUBLIC)});
+    const next=nextNotify();
+    const r=await pushPost("/subscribe",{sub:sub.toJSON(),next,hour:S.pushHour,id:S.push?S.push.id:null});
+    if(!r.ok||!r.j.id) throw new Error("subscribe "+r.status);
+    S.push={id:r.j.id,sent:next+"|"+S.pushHour};save();writeSt();render();
+    toast(`勉強していない日の${hourLabel(S.pushHour)}に通知します`);
+  }catch(e){fail("通知の設定に失敗しました。通信を確かめて、もう一度試してください");}
+}
+async function setHour(n){if(!HOURS.includes(n)) return;S.pushHour=n;save();await syncPush();if(S.push) toast(`${hourLabel(n)}に通知します`);}
+async function pushTest(){
+  if(!S.push) return;
+  try{
+    const r=await pushPost("/test",{id:S.push.id});
+    if(r.ok) toast("テスト通知を送りました。数秒で届きます");
+    else if(r.status===429) toast("1分ほど待ってから、もう一度試してください");
+    else if(r.status===404){S.push=null;save();render();toast("通知の設定が切れていました。もう一度オンにしてください");}
+    else toast("送れませんでした（"+r.status+"）");
+  }catch(e){toast("送れませんでした。通信を確かめてください");}
+}
+function setTheme(v){S.theme=v;save();applyTheme();render();}
+function resetAll(){
+  if(!confirm("学習の記録（解いた結果・読んだカード・連続日数）をすべて消します。本の読んだところは残します。元に戻せません。よろしいですか？")) return;
+  const keep={theme:S.theme,read:S.read,lastBackup:S.lastBackup,push:S.push,pushHour:S.pushHour,pushAsked:S.pushAsked};
+  S=Object.assign(blank(),keep);if(S.push)S.push.sent="";save();afterStudy();render();toast("記録を消しました");
+}
+async function backup(){
+  const data=JSON.stringify({app:APP,at:new Date().toISOString(),state:Object.assign({},S,{push:null})},null,1); /* 通知の id は端末ごとの鍵なので書き出さない */
+  const name=`${APP}-${today()}.json`;
+  const file=new File([data],name,{type:"application/json"});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});}
+    else{const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+    S.lastBackup=Date.now();save();render();toast("バックアップを保存しました");
+  }catch(e){if(e&&e.name!=="AbortError") toast("保存できませんでした");}
+}
+$("fileIn").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f) return;
+  try{
+    const o=JSON.parse(await f.text());
+    if(!o||o.app!==APP||!o.state) throw 0;
+    const ns=sanitize(o.state);
+    if(!confirm(`このバックアップ（解いた問題 ${Object.keys(ns.prog).length}問）で今の記録を置き換えます。よろしいですか？`)) return;
+    ns.push=S.push?{id:S.push.id,sent:""}:null;ns.pushAsked=S.pushAsked||ns.pushAsked;ns.pushHour=S.pushHour; /* 通知の設定はこの端末のものを残す */
+    S=ns;rescore();save();applyTheme();afterStudy();render();toast("バックアップから戻しました");
+  }catch(err){toast("このファイルは読み込めませんでした");}
+};
+
+/* ---------- 解く ---------- */
+function newSess(mode,label,ids){
+  const o=S.sess;
+  if(o&&o.i<o.ids.length&&o.date===today()&&(o.mode==="today"||o.mode==="more")&&mode!=="today"&&mode!=="more"&&!confirm("今日の5分がとちゅうです。こちらを始めると、今日の続きはなくなります（解いた分の記録は残ります）。始めますか？")) return;
+  S.sess={mode,label,date:today(),ids,i:0,res:[],ans:null,re:{}};save();openQuiz();
+}
+function startToday(){const pl=todayPlan();if(!pl.ids.length) return toast("いま出せる問題はありません");newSess("today","今日の5分",pl.ids);}
+function startMore(){
+  const ox=dueList("ox").concat(newList("ox")).slice(0,8),zu=dueList("zu").concat(newList("zu")).slice(0,2);
+  const ids=[...ox,...zu];if(!ids.length) return toast("いま出せる問題はありません");newSess("more","もう少し",ids);
+}
+function startSec(p,c){const {qs}=chItems(p,c);const ids=qs.filter(open).map(q=>q.id);if(ids.length) newSess("sec",`第${p}部 第${c}章`,ids);}
+function startWeak(){const ids=QS.filter(q=>status(q.id)===1).map(q=>q.id);if(ids.length) newSess("weak","苦手",ids);}
+function resume(){if(S.sess) openQuiz();}
+
+function openQuiz(){const el=$("quiz");el.hidden=false;drawQ();requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove("off")));}
+function closeQuiz(){const el=$("quiz");el.classList.add("off");setTimeout(()=>{el.hidden=true;},330);render();}
+$("qClose").onclick=closeQuiz;
+
+function nextBtn(label){
+  $("qFoot").innerHTML=`<div class="next"><button class="btn" id="qNext">${label}</button></div>`;
+  const nb=$("qNext");nb.disabled=true;nb.style.opacity=".45";
+  setTimeout(()=>{nb.disabled=false;nb.style.opacity="";},600); /* 連打で解説を読み飛ばさないように */
+  nb.onclick=()=>{const s=S.sess;s.i++;s.ans=null;save();drawQ();$("qBody").scrollTop=0;};
+}
+function drawQ(){
+  const s=S.sess;if(!s){closeQuiz();return;}
+  const n=s.ids.length;
+  $("qBar").style.width=(Math.min(s.i,n)/n*100)+"%";
+  if(s.i>=n) return drawResult();
+  $("qNum").textContent=`${s.i+1} / ${n}`;
+  const it=IT[s.ids[s.i]],last=s.i+1>=n;
+  if(it.ty==="card"){
+    $("qBody").innerHTML=cardHtml(it)+`<p class="ft" style="margin-top:12px">本の該当ページ（${secOf(it.sec).pg}ページ〜）とあわせて読むと、頭に残りやすくなります。</p>`;
+    $("qFoot").innerHTML=`<div class="next"><button class="btn" id="qNext">読んだ（${last?"結果を見る":"問題へ"}）</button></div>`;
+    $("qNext").onclick=()=>{S.seen[it.id]=today();const t=today();S.days[t]=(S.days[t]||0)+1;s.i++;s.ans=null;save();afterStudy();drawQ();$("qBody").scrollTop=0;};
+    return;
+  }
+  const again=s.ids.indexOf(it.id)<s.i;
+  let h=`<div class="chips"><span class="chip">${it.ty==="zu"?"図つき問題":"○×"}</span>${tkChip(it)}${again?'<span class="chip re">もう一度</span>':""}</div><div class="secname">${esc(secShort(it.sec))}</div>`;
+  const answered=s.ans!==null;
+  const verdict=ok=>`<div class="verdict ${ok?"ok":"ng"}">${ok?'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/></svg>正解':'<svg viewBox="0 0 32 32"><path d="M7 7l18 18M25 7L7 25"/></svg>ざんねん'}`;
+  if(it.ty==="ox"){
+    h+=`<div class="qcard"><div class="qtext">${esc(it.q)}</div></div>`;
+    if(answered){
+      const ok=s.ans===it.a;
+      h+=`<div class="fb">${verdict(ok)}<small>答えは ${it.a?markO:markX}</small></div><div class="ex"><h3>なぜ？</h3>${esc(it.why)}</div><div class="ex eg"><h3>たとえると</h3>${esc(it.eg)}</div><p class="law">${esc(it.law)}</p></div>`;
+      nextBtn(last?"結果を見る":"次へ");
+    }else $("qFoot").innerHTML=`<div class="answer"><button class="ox o" aria-label="正しい" onclick="answer(true)">${SVG_O}</button><button class="ox x" aria-label="誤り" onclick="answer(false)">${SVG_X}</button></div>`;
+  }else{
+    h+=zuHtml(it)+`<div class="choices">`;
+    it.ch.forEach((c,i)=>{
+      const cls=answered?(i===it.ans?"right":i===s.ans?"wrong":""):"";
+      h+=`<button class="cho ${cls}" ${answered?"disabled":""} onclick="answer(${i})"><span class="lt">${ABC[i]}</span><span>${esc(c)}</span></button>`;
+    });
+    h+=`</div>`;
+    if(answered){
+      const ok=s.ans===it.ans;
+      h+=`<div class="fb">${verdict(ok)}<small>答えは ${ABC[it.ans]}</small></div><div class="ex"><h3>なぜ？</h3>${esc(it.why)}</div><p class="law">${esc(it.law)}</p></div>`;
+      nextBtn(last?"結果を見る":"次へ");
+    }else $("qFoot").innerHTML="";
+  }
+  $("qBody").innerHTML=h;
+  if(answered&&it.ty==="zu") requestAnimationFrame(()=>{const f=document.querySelector("#qBody .fb");f&&f.scrollIntoView({behavior:"smooth",block:"start"});});
+}
+function answer(c){
+  const s=S.sess;if(!s||s.ans!==null||s.i>=s.ids.length) return;
+  const id=s.ids[s.i];if(!isQ(id)||!okAns(id,c)) return;
+  const ok=c===rightAns(id),t=today();
+  const p=S.prog[id]||{b:0,n:0,k:0,due:t,lt:"",lo:false};
+  const missedToday=p.lt===t&&p.lo===false,doneToday=p.lt===t&&p.lo===true;
+  p.n++;if(ok)p.k++;
+  if(ok&&doneToday){} /* 同じ日に何度正解しても箱は1つだけ進める */
+  else if(ok&&!missedToday){p.b=Math.min(5,p.b+1);p.due=addDays(t,IV[p.b]);}
+  else{p.b=0;p.due=addDays(t,1);}
+  p.lt=t;p.lo=ok;p.c=c;S.prog[id]=p;
+  S.days[t]=(S.days[t]||0)+1;
+  s.res.push({id,ok});s.ans=c;
+  if(!ok&&!s.re[id]){s.ids.push(id);s.re[id]=1;}
+  save();drawQ();afterStudy();
+  try{navigator.vibrate&&navigator.vibrate(ok?12:[20,40,20]);}catch(e){}
+}
+function drawResult(){
+  const s=S.sess,ok=s.res.filter(r=>r.ok).length,n=s.res.length;
+  if(s.mode==="today"||s.mode==="more") S.doneDate=today();
+  save();
+  $("qNum").textContent="";
+  const msg=!n?"カードを読みました。":ok===n?"全問正解！この調子です。":ok/n>=.6?"よくできました。間違えた問題は明日また出ます。":"間違えた問題は明日また出ます。本の該当ページも見返してみましょう。";
+  $("qBody").innerHTML=`<div class="result"><div style="color:var(--sub);font-weight:600">${esc(s.label)}</div><div class="score" style="margin-top:14px">${ok}<small> / ${n}</small></div><p>${msg}<br>連続 ${streak()}日目</p></div>`;
+  $("qFoot").innerHTML=`<div class="next"><button class="btn" id="qEnd">終わる</button></div>`;
+  $("qEnd").onclick=()=>{S.sess=null;save();closeQuiz();};
+}
+
+/* ---------- シート ---------- */
+function openSheet(h){const w=$("sheetWrap");$("sBody").innerHTML=h;$("sBody").scrollTop=0;w.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.remove("off")));}
+function closeSheet(){const w=$("sheetWrap");w.classList.add("off");setTimeout(()=>{w.hidden=true;},300);}
+$("sClose").onclick=closeSheet;
+$("sheetWrap").onclick=e=>{if(e.target.id==="sheetWrap") closeSheet();};
+
+/* 起動 */
+if(S.sess&&S.sess.date!==today()&&(S.sess.mode==="today"||S.sess.mode==="more")){S.sess=null;save();}
+render();afterStudy();
+document.addEventListener("visibilitychange",()=>{if(document.hidden){syncPush(true);return;}afterStudy();if($("quiz").hidden) render();});
+</script>
+
+<style>html,body{overscroll-behavior:none}</style>
+<script>
+(function () {
+  function canScroll(el) {
+    for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      var s = getComputedStyle(el);
+      if (/(auto|scroll)/.test(s.overflowY) && el.scrollHeight > el.clientHeight + 1) return true;
+      if (/(auto|scroll)/.test(s.overflowX) && el.scrollWidth > el.clientWidth + 1) return true;
+    }
+    return false;
+  }
+  document.addEventListener('touchmove', function (e) {
+    if (e.touches.length > 1) return;
+    var t = e.target;
+    if (t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
+    if (!canScroll(t)) e.preventDefault();
+  }, { passive: false });
+})();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+</script>
+</body>
+</html>
